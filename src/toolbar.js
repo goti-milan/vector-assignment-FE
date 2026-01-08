@@ -1,17 +1,27 @@
 // toolbar.js
 
-import { DraggableNode } from './draggableNode';
+import { DraggableNode } from "./draggableNode";
+
+const TOOLBAR_NODES = [
+  { type: "customInput", label: "Input" },
+  { type: "llm", label: "LLM" },
+  { type: "customOutput", label: "Output" },
+  { type: "text", label: "Text" },
+  { type: "delay", label: "Delay" },
+  { type: "logger", label: "Logger" },
+  { type: "condition", label: "Condition" },
+  { type: "api", label: "API" },
+  { type: "math", label: "Math" },
+];
 
 export const PipelineToolbar = () => {
-
-    return (
-        <div style={{ padding: '10px' }}>
-            <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <DraggableNode type='customInput' label='Input' />
-                <DraggableNode type='llm' label='LLM' />
-                <DraggableNode type='customOutput' label='Output' />
-                <DraggableNode type='text' label='Text' />
-            </div>
-        </div>
-    );
+  return (
+    <div className="p-2.5">
+      <div className="mt-5 flex flex-wrap gap-2.5">
+        {TOOLBAR_NODES.map(({ type, label }) => (
+          <DraggableNode key={type} type={type} label={label} />
+        ))}
+      </div>
+    </div>
+  );
 };
