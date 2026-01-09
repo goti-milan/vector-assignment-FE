@@ -1,48 +1,94 @@
 import React, { useState, useCallback, useMemo } from "react";
-import { getNodeConfig } from "../config/nodeConfig";
 import BaseNode from "./BaseNode";
 import FormInput from "../components/FormInput";
 
-export const InputNode = ({ id, data, ...props }) => {
-  const config = useMemo(() => getNodeConfig("customInput"), []);
+const config = {
+  type: "customInput",
+  category: "io",
+  label: "Input",
+  description: "Input node for data sources",
+  handles: {
+    inputs: [],
+    outputs: [
+      {
+        id: "value",
+        position: "right",
+        style: { top: "50%" },
+      },
+    ],
+  },
+};
 
+const defaultData = {
+  inputName: "",
+  inputType: "Text",
+};
+
+const configFields = [
+  {
+    name: "inputName",
+    label: "Name",
+    type: "text",
+    placeholder: "Enter name",
+  },
+  {
+    name: "inputType",
+    label: "Type",
+    type: "select",
+    options: ["Text", "File", "Number", "JSON"],
+  },
+];
+
+export const InputNode = () => {
   const [state, setState] = useState({
-    ...config.defaultData,
-    ...data,
+    ...defaultData,
   });
 
-  const handleChange = useCallback((field) => (event) => {
+  const handleFieldChange = useCallback(
+    (field) => (event) => {
       const value = event.target?.value ?? event;
       setState((prev) => {
         const newState = { ...prev, [field]: value };
-        
-        if (props.onUpdate) {
-          props.onUpdate(newState);
-        }
-
         return newState;
       });
     },
-    [props]
+    []
   );
 
   const renderFields = useMemo(() => {
-    return config.configFields.map((field) => (
+    return configFields.map((field) => (
       <FormInput
         key={field.name}
         label={field.label}
         type={field.type}
         value={state[field.name]}
-        onChange={handleChange(field.name)}
+        onChange={handleFieldChange(field.name)}
         options={field.options}
         placeholder={field.placeholder}
       />
     ));
-  }, [config.configFields, state, handleChange]);
+  }, [state, handleFieldChange]);
 
   return (
-    <BaseNode id={id} data={{ ...data, ...state }} config={config} {...props}>
+    <BaseNode config={config}>
+      <label>dassa</label>
+      <input
+        className="p-2 border"
+        value={state?.inputName}
+        onMouseDown={(e) => e.stopPropagation()}
+        onPointerDown={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+        onKeyUp={(e) => e.stopPropagation()}
+        onChange={(e) =>
+          setState((prev) => ({
+            ...prev,
+            inputName: e.target.value,
+          }))
+        }
+      />
       {renderFields}
     </BaseNode>
   );
 };
+
+export default InputNode;

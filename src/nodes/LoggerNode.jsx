@@ -1,13 +1,61 @@
 import React, { useState, useCallback, useMemo } from "react";
-import { getNodeConfig } from "../config/nodeConfig";
 import FormInput from "../components/FormInput";
 import BaseNode from "./BaseNode";
+import { useStore } from "../store";
+import { shallow } from "zustand/shallow";
+
+const selector = (state) => ({
+  updateNodeField: state.updateNodeField,
+});
+
+const config = {
+  type: "logger",
+  category: "utility",
+  label: "Logger",
+  description: "Debug and log node data",
+  handles: {
+    inputs: [
+      {
+        id: "input",
+        position: "left",
+        style: { top: "50%" },
+      },
+    ],
+    outputs: [
+      {
+        id: "output",
+        position: "right",
+        style: { top: "50%" },
+      },
+    ],
+  },
+};
+
+const defaultData = {
+  logLevel: "info",
+  prefix: "",
+};
+
+const configFields = [
+  {
+    name: "logLevel",
+    label: "Log Level",
+    type: "select",
+    options: ["debug", "info", "warn", "error"],
+  },
+  {
+    name: "prefix",
+    label: "Prefix",
+    type: "text",
+    placeholder: "Log prefix (optional)",
+  },
+];
 
 export const LoggerNode = ({ id, data, ...props }) => {
-  const config = useMemo(() => getNodeConfig("logger"), []);
+  const { updateNodeField } = useStore(selector, shallow);
 
   const [state, setState] = useState({
-    ...config.defaultData,
+    ...defaultData,
     ...data,
   });
 
@@ -27,19 +75,31 @@ export const LoggerNode = ({ id, data, ...props }) => {
     [props]
   );
 
+  const handleFieldChange = useCallback(
+    (field) => (event) => {
+      const value = event.target?.value ?? event;
+      setState((prev) => {
+        const newState = { ...prev, [field]: value };
+        updateNodeField(id, field, value);
+        return newState;
+      });
+    },
+    [id, updateNodeField]
+  );
+
   const renderFields = useMemo(() => {
-    return config.configFields.map((field) => (
+    return configFields.map((field) => (
       <FormInput
         key={field.name}
         label={field.label}
         type={field.type}
         value={state[field.name]}
-        onChange={handleChange(field.name)}
+        onChange={handleFieldChange(field.name)}
         options={field.options}
         placeholder={field.placeholder}
       />
     ));
-  }, [config.configFields, state, handleChange]);
+  }, [state, handleFieldChange]);
 
   const customBody = (
     <>

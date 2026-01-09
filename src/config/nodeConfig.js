@@ -10,7 +10,7 @@ export const NODE_CONFIGS = {
         {
           id: "value",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
     },
@@ -32,9 +32,6 @@ export const NODE_CONFIGS = {
         options: ["Text", "File", "Number", "JSON"],
       },
     ],
-    validation: {
-      rules: [],
-    },
   },
 
   customOutput: {
@@ -47,7 +44,7 @@ export const NODE_CONFIGS = {
         {
           id: "value",
           position: "left",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [],
@@ -70,9 +67,6 @@ export const NODE_CONFIGS = {
         options: ["Text", "File", "Number", "JSON"],
       },
     ],
-    validation: {
-      rules: [],
-    },
   },
 
   llm: {
@@ -85,70 +79,19 @@ export const NODE_CONFIGS = {
         {
           id: "system",
           position: "left",
-          className: "input-handle top-1/3",
+          style: { top: "33%" },
         },
         {
           id: "prompt",
           position: "left",
-          className: "input-handle top-2/3",
+          style: { top: "66%" },
         },
       ],
       outputs: [
         {
           id: "response",
           position: "right",
-          className: "output-handle top-1/2",
-        },
-      ],
-    },
-    defaultData: {
-      model: "gpt-3.5-turbo",
-      systemPrompt: "",
-      temperature: 0.7,
-      maxTokens: 1000,
-    },
-    configFields: [
-      {
-        name: "model",
-        label: "Model",
-        type: "select",
-        options: [
-          "gpt-3.5-turbo",
-          "gpt-4",
-          "gpt-4-turbo",
-          "claude-3-haiku",
-          "claude-3-sonnet",
-          "claude-3-opus",
-        ],
-      },
-      {
-        name: "systemPrompt",
-        label: "System Prompt",
-        type: "textarea",
-        placeholder: "Enter system instructions",
-      },
-      {
-        name: "temperature",
-        label: "Temperature",
-        type: "number",
-        min: 0,
-        max: 2,
-        step: 0.1,
-      },
-      {
-        name: "maxTokens",
-        label: "Max Tokens",
-        type: "number",
-        min: 1,
-        max: 32000,
-      },
-    ],
-    validation: {
-      rules: [
-        {
-          field: "systemPrompt",
-          type: "required",
-          message: "System prompt is required",
+          style: { top: "50%" },
         },
       ],
     },
@@ -164,14 +107,14 @@ export const NODE_CONFIGS = {
         {
           id: "input",
           position: "right",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [
         {
           id: "output",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
     },
@@ -201,14 +144,14 @@ export const NODE_CONFIGS = {
         {
           id: "in",
           position: "left",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [
         {
           id: "out",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
     },
@@ -253,20 +196,20 @@ export const NODE_CONFIGS = {
         {
           id: "in",
           position: "left",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [
         {
           id: "true",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
           label: "True",
         },
         {
           id: "false",
           position: "bottom",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
           label: "False",
         },
       ],
@@ -313,14 +256,14 @@ export const NODE_CONFIGS = {
         {
           id: "input",
           position: "left",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [
         {
           id: "output",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
     },
@@ -357,14 +300,14 @@ export const NODE_CONFIGS = {
         {
           id: "trigger",
           position: "left",
-          className: "input-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
       outputs: [
         {
           id: "response",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
         {
           id: "error",
@@ -436,13 +379,13 @@ export const NODE_CONFIGS = {
         {
           id: "a",
           position: "left",
-          className: "input-handle top-1/3",
+          style: { top: "33%" },
           label: "A",
         },
         {
           id: "b",
           position: "left",
-          className: "input-handle top-2/3",
+          style: { top: "66%" },
           label: "B",
         },
       ],
@@ -450,7 +393,7 @@ export const NODE_CONFIGS = {
         {
           id: "result",
           position: "right",
-          className: "output-handle top-1/2",
+          style: { top: "50%" },
         },
       ],
     },

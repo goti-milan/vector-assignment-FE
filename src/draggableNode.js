@@ -1,6 +1,6 @@
 // draggableNode.js
 
-export const DraggableNode = ({ type, label }) => {
+export const DraggableNode = ({ type, label, icon }) => {
   const onDragStart = (event, nodeType) => {
     const appData = { nodeType };
     event.target.style.cursor = "grabbing";
@@ -13,12 +13,31 @@ export const DraggableNode = ({ type, label }) => {
 
   return (
     <div
-      className={`${type} min-w-20 h-15 flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-200 ease-in-out hover:shadow-lg hover:bg-primary hover:text-white cursor-grab py-2 px-4`}
+      className={`
+    ${type}
+    min-w-[120px] h-[80px] text-2xl
+    flex flex-col items-center justify-center px-5
+    
+    bg-white border border-zinc-400
+    rounded-xl cursor-grab active:cursor-grabbing
+    transition-all duration-300 ease-out
+    antialiased
+    
+    text-zinc-500
+    hover:text-primary
+    hover:border-primary
+    
+    hover:shadow-primary/35 hover:shadow-md
+    hover:-translate-y-0.5
+  `}
       onDragStart={(event) => onDragStart(event, type)}
       onDragEnd={(event) => (event.target.style.cursor = "grab")}
       draggable
     >
-      {label}
+      {icon}
+      <span className="text-lg font-medium text-zinc-600 tracking-tight select-none">
+        {label}
+      </span>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-export const FormInput = ({
+const FormInput = ({
   label,
   type = "text",
   value,
@@ -11,12 +11,15 @@ export const FormInput = ({
   error,
 }) => {
   const inputStyle =
-    "w-full px-3 py-2 border rounded focus:outline-none text-[12px]" +
+    "w-full px-3 py-2 rounded border text-[12px] cursor-pointer " +
+    "transition focus:outline-none " +
     (error
       ? "border-danger focus:border-danger"
       : "border-gray-300 focus:border-primary-500");
 
-  const labelStyle = "block text-sm font-medium text-primary-700 mb-1"; 
+  const labelStyle = "block text-sm font-medium text-primary-700 mb-1";
+
+  const stopPropagation = (e) => e.stopPropagation();
 
   const renderInput = () => {
     switch (type) {
@@ -25,6 +28,7 @@ export const FormInput = ({
           <select
             value={value || ""}
             onChange={onChange}
+            onMouseDown={stopPropagation}
             className={inputStyle}
           >
             <option value="">Select...</option>
@@ -47,9 +51,10 @@ export const FormInput = ({
           <textarea
             value={value ?? ""}
             onChange={onChange}
+            onMouseDown={stopPropagation}
             placeholder={placeholder}
             rows={3}
-            className={`min-h-15 resize-y ${inputStyle}`}
+            className={`resize-y min-h-[60px] ${inputStyle}`}
           />
         );
 
@@ -59,23 +64,24 @@ export const FormInput = ({
             type="number"
             value={value || ""}
             onChange={onChange}
+            onMouseDown={stopPropagation}
             placeholder={placeholder}
             min={min}
             max={max}
             step={step}
-            className={`${inputStyle}`}
+            className={inputStyle}
           />
         );
 
-      case "text":
       default:
         return (
           <input
             type="text"
             value={value || ""}
             onChange={onChange}
+            onMouseDown={stopPropagation}
             placeholder={placeholder}
-            className={`${inputStyle}`}
+            className={inputStyle}
           />
         );
     }
@@ -85,31 +91,6 @@ export const FormInput = ({
     <div className="mb-2">
       {label && <label className={labelStyle}>{label}</label>}
       {renderInput()}
-      {error && (
-        <span className="block mt-[2px] text-[11px] text-danger">{error}</span>
-      )}
-    </div>
-  );
-};
-
-export const Select = (props) => <FormInput {...props} type="select" />;
-
-export const Textarea = (props) => <FormInput {...props} type="textarea" />;
-
-export const Label = ({ children, required = false }) => {
-  return (
-    <label className={"block text-sm font-medium text-primary-700 mb-1"}>
-      {children}
-      {required && <span className="text-danger ml-1">*</span>}
-    </label>
-  );
-};
-
-export const FieldWrapper = ({ label, error, children }) => {
-  return (
-    <div className={"mb-2"}>
-      {label && <Label>{label}</Label>}
-      {children}
       {error && (
         <span className="block mt-[2px] text-[11px] text-danger">{error}</span>
       )}
