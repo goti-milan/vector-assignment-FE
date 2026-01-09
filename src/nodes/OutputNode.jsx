@@ -53,22 +53,6 @@ export const OutputNode = ({ id, data, ...props }) => {
     ...data,
   });
 
-  const handleChange = useCallback(
-    (field) => (event) => {
-      const value = event.target?.value ?? event;
-      setState((prev) => {
-        const newState = { ...prev, [field]: value };
-
-        if (props.onUpdate) {
-          props.onUpdate(newState);
-        }
-
-        return newState;
-      });
-    },
-    [props]
-  );
-
   const handleFieldChange = useCallback(
     (field) => (event) => {
       const value = event.target?.value ?? event;

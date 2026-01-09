@@ -69,26 +69,7 @@ export const InputNode = () => {
     ));
   }, [state, handleFieldChange]);
 
-  return (
-    <BaseNode config={config}>
-      <label>dassa</label>
-      <input
-        className="p-2 border"
-        value={state?.inputName}
-        onMouseDown={(e) => e.stopPropagation()}
-        onPointerDown={(e) => e.stopPropagation()}
-        onKeyDown={(e) => e.stopPropagation()}
-        onKeyUp={(e) => e.stopPropagation()}
-        onChange={(e) =>
-          setState((prev) => ({
-            ...prev,
-            inputName: e.target.value,
-          }))
-        }
-      />
-      {renderFields}
-    </BaseNode>
-  );
+  return <BaseNode config={config}>{renderFields}</BaseNode>;
 };
 
 export default InputNode;

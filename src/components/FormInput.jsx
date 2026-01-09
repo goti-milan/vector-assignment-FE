@@ -1,3 +1,5 @@
+import { SmartTextarea } from "./SmartTextArea";
+
 const FormInput = ({
   label,
   type = "text",
@@ -70,6 +72,15 @@ const FormInput = ({
             max={max}
             step={step}
             className={inputStyle}
+          />
+        );
+
+      case "smartTextarea":
+        return (
+          <SmartTextarea
+            value={value || ""}
+            onChange={onChange}
+            placeholder={placeholder}
           />
         );
 

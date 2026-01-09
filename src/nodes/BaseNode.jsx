@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import { Handle, Position } from "reactflow";
 import clsx from "clsx";
 import { MdOutlineCancel } from "react-icons/md";
@@ -16,8 +16,6 @@ export const BaseNode = ({
   children,
   className,
 }) => {
-  const [hovered, setHovered] = useState(false);
-
   const {
     label = "",
     description = "",
@@ -55,20 +53,13 @@ export const BaseNode = ({
   return (
     <div
       className={clsx(
-        "relative min-w-[260px] rounded-2xl bg-white/95 backdrop-blur-md",
+        "relative w-[260px] rounded-2xl bg-white/95 backdrop-blur-xl",
         "border border-slate-300/80",
-        "shadow-[0_6px_20px_-8px_rgba(0,0,0,0.15)]",
-        "before:absolute before:inset-0 before:rounded-2xl before:content-['']",
-        "before:shadow-[0_0_0_1px_rgba(var(--primary-rgb),0.04)]",
         "transition-all duration-300 ease-out",
 
-        isSelected || hovered
-          ? [
-              "border-primary/60",
-              "shadow-[0_10px_28px_-10px_rgba(var(--primary-rgb),0.35)]",
-              "before:shadow-[0_0_0_1px_rgba(var(--primary-rgb),0.12)]",
-            ]
-          : "hover:border-slate-400"
+        isSelected
+          ? ["border-primary/60", "shadow-primary/35 shadow-xl"]
+          : "hover:border-slate-400 shadow-lg"
       )}
     >
       {handles.inputs.map(renderHandle("target"))}

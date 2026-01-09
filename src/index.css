@@ -2,6 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-@body {
-  font-family: 'poppins', sans-serif;
+/* Base styles */
+@layer base {
+  body {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+/* Scrollbar utilities (no plugin needed) */
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE & Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  /* Default thin scrollbar */
+  .scrollbar-default::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  .scrollbar-default::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  .scrollbar-default::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+  }
+
+  .scrollbar-default::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+  }
 }

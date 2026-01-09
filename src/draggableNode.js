@@ -1,6 +1,9 @@
 // draggableNode.js
 
+import { useState } from "react";
+
 export const DraggableNode = ({ type, label, icon }) => {
+  const [hover, sethover] = useState(false);
   const onDragStart = (event, nodeType) => {
     const appData = { nodeType };
     event.target.style.cursor = "grabbing";
@@ -33,9 +36,11 @@ export const DraggableNode = ({ type, label, icon }) => {
       onDragStart={(event) => onDragStart(event, type)}
       onDragEnd={(event) => (event.target.style.cursor = "grab")}
       draggable
+      onMouseEnter={() => sethover(true)}
+      onMouseLeave={() => sethover(false)}
     >
       {icon}
-      <span className="text-lg font-medium text-zinc-600 tracking-tight select-none">
+      <span className={`text-lg font-medium ${hover ? "text-primary" : ""} text-zinc-600 tracking-tight select-none`}>
         {label}
       </span>
     </div>
